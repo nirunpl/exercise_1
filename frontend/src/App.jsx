@@ -32,11 +32,23 @@ function App() {
   }
 
   return (
-    <div style={{ margin: "20px", fontFamily: "Arial" }}>
-      <h1>Hisaab - Invoice Tracker</h1>
-      <Summary summary={summary} />
-      <InvoiceForm onAdd={addInvoice} />
-      <InvoiceTable invoices={invoices} />
+    <div className="min-h-screen bg-gray-50">
+      <div className="container mx-auto px-4 py-8 max-w-6xl">
+        <header className="mb-8">
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Hisaab</h1>
+          <p className="text-gray-600">Invoice Tracker & Management System</p>
+        </header>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-1">
+            <Summary summary={summary} />
+            <InvoiceForm onAdd={addInvoice} />
+          </div>
+          <div className="lg:col-span-2">
+            <InvoiceTable invoices={invoices} />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { open } from "sqlite";
 
 export async function initDB() {
   const db = await open({
-    filename: "./backend/hisaab.db",
+    filename: "./hisaab.db",
     driver: sqlite3.Database,
   });
 
