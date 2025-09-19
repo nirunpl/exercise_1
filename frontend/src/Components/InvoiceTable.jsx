@@ -1,4 +1,4 @@
-function InvoiceTable({ invoices }) {
+function InvoiceTable({ invoices, markAsPaid }) {
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
       <div className="flex justify-between items-center mb-6">
@@ -47,6 +47,9 @@ function InvoiceTable({ invoices }) {
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Status
                 </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Actions
+                </th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
@@ -71,6 +74,15 @@ function InvoiceTable({ invoices }) {
                     >
                       {inv.status.charAt(0).toUpperCase() + inv.status.slice(1)}
                     </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <button
+                      className="text-blue-600 hover:text-blue-800"
+                      onClick={() => markAsPaid(inv.id)}
+                      disabled={inv.status === "paid"}
+                    >
+                      Mark as Paid
+                    </button>
                   </td>
                 </tr>
               ))}

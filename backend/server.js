@@ -15,6 +15,7 @@ initDB().then((database) => {
 // 1. Implement POST /invoices → insert invoice
 // 2. Implement GET /invoices → list all invoices
 // 3. Implement GET /invoices/summary → return { total, paid, unpaid }
+// 4. Implement PUT /invoices/:id → update invoice by id (from unpaid to paid)
 
 app.get("/", (req, res) => {
   res.json({ message: "Hisaab API running" });

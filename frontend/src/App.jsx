@@ -30,6 +30,9 @@ function App() {
   async function addInvoice(invoice) {
     // TODO: call POST /invoices, then refresh invoices + summary
   }
+  async function markAsPaid(id) {
+    // TODO: call PUT /invoices/:id, then refresh invoices + summary
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
